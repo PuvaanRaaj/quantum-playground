@@ -2929,3 +2929,45 @@ body {
 .model-stage .lens-canvas {
   mask-image: radial-gradient(ellipse 57% 51%, black 72%, transparent 99%);
 }
+.black-hole {
+  background: #050812;
+  color: #edf3ff;
+  border-radius: 18px;
+  margin-bottom: 28px;
+  padding: 14px 0 20px;
+  overflow: hidden;
+}
+.black-hole .lens-switch {
+  margin: 0 auto;
+  width: fit-content;
+}
+.black-hole canvas {
+  display: block;
+  width: 100%;
+  height: clamp(245px, 34vw, 520px);
+  touch-action: pan-y;
+}
+.black-hole > p, .black-hole small {
+  display: block;
+  margin: 10px 5% 0;
+  color: #cfdbed;
+}
+.black-hole small {color:#9eaec9}
+.black-hole a {text-decoration:underline}
+.disk-controls, .disk-controls label {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.disk-controls {
+  margin: 12px 5%;
+  font-size: 15px;
+}
+.disk-controls button {
+  border:1px solid #ffffff45;
+  border-radius:50%;
+  padding:9px;
+}
+.disk-controls label {flex:1;max-width:520px}
+.disk-controls input {width:0;min-width:40px;flex:1;accent-color:#ffc28b}
+.disk-controls output {width:3ch;color:#ffc28b}

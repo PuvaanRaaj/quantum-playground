@@ -1,8 +1,4 @@
-// A fullscreen triangle casts one viewing ray per pixel.
-const vertex = `#version 300 es
-void main() {
-  gl_Position = vec4(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1., 0., 1.);
-}`;
+import { spaceCanvas } from "./space-canvas";
 
 const fragment = `#version 300 es
 precision highp float;
@@ -83,77 +79,28 @@ export function wormhole(
   redraw: () => void,
   fallback: () => void,
 ) {
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
-  if (!gl) return null;
-  const program = gl.createProgram()!;
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, vertex],
-    [gl.FRAGMENT_SHADER, fragment],
-  ] as const) {
-    const shader = gl.createShader(type)!;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  gl.useProgram(program);
-  const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const size = uniform("size"),
-    rotation = uniform("rotation"),
+  const scene = spaceCanvas(
+    canvas,
+    fragment,
+    { sky: "/milky-way.jpg", galaxy: "/m81.jpg" },
+    redraw,
+    fallback,
+  );
+  if (!scene) return null;
+  const { gl, uniform } = scene;
+  const rotation = uniform("rotation"),
     radius = uniform("radius"),
     zoom = uniform("zoom"),
     time = uniform("time");
-  canvas.addEventListener("webglcontextlost", fallback);
-  const textures = ["/milky-way.jpg", "/m81.jpg"].map((src, i) => {
-    const texture = gl.createTexture();
-    gl.uniform1i(uniform(i ? "galaxy" : "sky"), i);
-    const image = new Image();
-    image.onerror = fallback;
-    image.onload = () => {
-      gl.activeTexture(gl.TEXTURE0 + i);
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.texParameteri(
-        gl.TEXTURE_2D,
-        gl.TEXTURE_WRAP_S,
-        i ? gl.CLAMP_TO_EDGE : gl.REPEAT,
-      );
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      redraw();
-    };
-    image.src = src;
-    return () => {
-      image.onload = image.onerror = null;
-      gl.deleteTexture(texture);
-    };
-  });
   return {
+    dispose: scene.dispose,
     draw(t: number, v: number, yaw: number, pitch: number, z: number) {
-      const d = Math.min(devicePixelRatio, 2);
-      const w = Math.round(canvas.clientWidth * d),
-        h = Math.round(canvas.clientHeight * d);
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        gl.viewport(0, 0, w, h);
-      }
-      gl.uniform2f(size, w, h);
+      scene.resize();
       gl.uniform2f(rotation, yaw - 0.24, pitch - 0.28);
       gl.uniform1f(time, t);
       gl.uniform1f(radius, 2.65 * v);
       gl.uniform1f(zoom, z);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-    },
-    dispose() {
-      canvas.removeEventListener("webglcontextlost", fallback);
-      textures.forEach((cleanup) => cleanup());
-      gl.deleteProgram(program);
     },
   };
 }

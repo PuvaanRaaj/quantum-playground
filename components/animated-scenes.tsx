@@ -1,4 +1,5 @@
 "use client";
+import BlackHole from "./black-hole";
 import type { ReactNode } from "react";
 import type { Topic } from "../content/types";
 
@@ -356,7 +357,7 @@ export default function LessonScene({
     case "gravity":
       return <GravityScene compact={compact} />;
     case "blackhole":
-      return <BlackHoleScene compact={compact} />;
+      return compact ? <BlackHoleScene compact /> : <BlackHole><BlackHoleScene /></BlackHole>;
     case "expansion":
       return <ExpansionScene compact={compact} />;
     case "interference":
