@@ -13,6 +13,8 @@ import { demos } from "../content/spatial";
 import { probability } from "../lib/spatial";
 import { renderer } from "./spatial-renderer";
 
+import { wormhole } from "./wormhole";
+
 type Demo = (typeof demos)[number];
 const controls = {
   wormhole: ["Throat radius", 0.1, 0.55, 0.01, 0.26, 0.28],
@@ -50,6 +52,9 @@ export function SpatialLab({
 
 function Experiment({ demo }: { demo: Demo }) {
   const { id } = demo;
+  const [diagram, setDiagram] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
+  const cinematic = id === "wormhole" && !diagram && !unavailable;
   const [label, min, max, step, start, tilt] = controls[id];
   const [value, setValue] = useState<number>(start);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -59,7 +64,18 @@ function Experiment({ demo }: { demo: Demo }) {
   const parameter = useRef<number>(start);
   useEffect(() => {
     const el = canvas.current!;
-    const render = renderer(el, id);
+    const lens = cinematic
+      ? wormhole(
+          el,
+          () => draw.current(),
+          () => setUnavailable(true),
+        )
+      : null;
+    if (cinematic && !lens) {
+      requestAnimationFrame(() => setUnavailable(true));
+      return;
+    }
+    const render = lens?.draw ?? renderer(el, id);
     draw.current = () => {
       const { time, yaw, pitch, zoom } = camera.current;
       render(
@@ -81,11 +97,12 @@ function Experiment({ demo }: { demo: Demo }) {
     init();
     motion.addEventListener("change", init);
     return () => {
+      lens?.dispose();
       resize.disconnect();
       cancelAnimationFrame(pending);
       motion.removeEventListener("change", init);
     };
-  }, [id]);
+  }, [id, cinematic]);
   useEffect(() => {
     if (!playing) return;
     let frame = 0,
@@ -106,7 +123,7 @@ function Experiment({ demo }: { demo: Demo }) {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [playing]);
+  }, [playing, cinematic]);
 
   function rotate(dx: number, dy: number) {
     camera.current.yaw += dx;
@@ -132,9 +149,16 @@ function Experiment({ demo }: { demo: Demo }) {
           <Box size={16} /> 3D LAB · {demo.subject}
         </div>
         <h2>{demo.title}</h2>
-        <p>{demo.intro}</p>
         <p>
-          <strong>Try it</strong> {demo.tryIt}
+          {cinematic
+            ? "What might a wormhole look like? Light from a different region of space could reach you through its mouth. Here you see the spiral galaxy M81 inside the circle. Outside, the Milky Way appears to bend as its light passes near the throat."
+            : demo.intro}
+        </p>
+        <p>
+          <strong>Try it</strong>{" "}
+          {cinematic
+            ? "Widen the throat and follow a bright star near the rim. Switch to the diagram to see the shape of the bridge. This illustration takes artistic liberties with scale and glow. Wormholes remain hypothetical."
+            : demo.tryIt}
         </p>
         <div>
           <a href={"?topic=" + demo.lesson}>
@@ -145,8 +169,36 @@ function Experiment({ demo }: { demo: Demo }) {
           </a>
         </div>
       </div>
-      <div className="model-stage">
+      <div
+        className={
+          id === "wormhole" ? "model-stage wormhole-stage" : "model-stage"
+        }
+      >
+        {id === "wormhole" &&
+          (unavailable ? (
+            <small className="lens-message">
+              Cinematic view unavailable. Showing the diagram.
+            </small>
+          ) : (
+            <div
+              className="lens-switch"
+              role="group"
+              aria-label="Wormhole view"
+            >
+              <button
+                aria-pressed={cinematic}
+                onClick={() => setDiagram(false)}
+              >
+                Cinematic
+              </button>
+              <button aria-pressed={diagram} onClick={() => setDiagram(true)}>
+                Diagram
+              </button>
+            </div>
+          ))}
         <canvas
+          key={cinematic ? "lens" : "diagram"}
+          className={cinematic ? "lens-canvas" : undefined}
           ref={canvas}
           tabIndex={0}
           aria-label={demo.title + ". Drag or use arrow keys to rotate."}
@@ -211,6 +263,18 @@ function Experiment({ demo }: { demo: Demo }) {
               : ""}
           </output>
         </label>
+        {cinematic && (
+          <small className="lens-message">
+            Images ·{" "}
+            <a href="https://svs.gsfc.nasa.gov/4851/">
+              NASA’s Scientific Visualization Studio
+            </a>{" "}
+            ·{" "}
+            <a href="https://science.nasa.gov/image-detail/m81-print/">
+              NASA, ESA and the Hubble Heritage Team (STScI/AURA)
+            </a>
+          </small>
+        )}
       </div>
     </div>
   );
