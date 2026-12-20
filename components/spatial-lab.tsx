@@ -50,7 +50,13 @@ export function SpatialLab({
   );
 }
 
-function Experiment({ demo }: { demo: Demo }) {
+export function Experiment({
+  demo,
+  embedded,
+}: {
+  demo: Demo;
+  embedded?: boolean;
+}) {
   const { id } = demo;
   const [diagram, setDiagram] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
@@ -161,9 +167,11 @@ function Experiment({ demo }: { demo: Demo }) {
             : demo.tryIt}
         </p>
         <div>
-          <a href={"?topic=" + demo.lesson}>
-            Related lesson <ArrowUpRight size={15} />
-          </a>
+          {!embedded && (
+            <a href={"?topic=" + demo.lesson}>
+              Related lesson <ArrowUpRight size={15} />
+            </a>
+          )}
           <a href={demo.url} target="_blank" rel="noreferrer">
             {demo.source} <ArrowUpRight size={15} />
           </a>

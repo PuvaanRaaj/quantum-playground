@@ -18,7 +18,7 @@ export const demos = [
     intro:
       "A single guitar string can play many notes. String theory proposes that different vibrations of tiny strings could likewise appear as different particles. This idea remains unconfirmed. The model uses an ordinary string held at both ends to show how distinct vibration patterns arise.",
     tryIt:
-      "Switch from mode 2 to mode 3. Watch the midpoint change from a stationary point to a point of maximum swing.",
+      "Switch from mode 2 to mode 3. Gold dots mark stationary nodes. Watch the midpoint change from a stationary point to a point of maximum swing.",
     lesson: "fourier-series",
     source: "Physics World",
     url: "https://physicsworld.com/a/the-search-for-extra-dimensions/",
@@ -30,7 +30,7 @@ export const demos = [
     intro:
       "A planet follows an ellipse with its star at one focus. Kepler’s second law says that the line from star to planet sweeps out equal areas in equal times. Close to the star, that line is shorter, so the planet must move faster.",
     tryIt:
-      "Each dot marks an equal time step. Raise the eccentricity from zero to 0.8. Where do the gaps between dots grow widest?",
+      "The gold sector covers one twelfth of the period. Dots mark equal time steps. Raise the eccentricity from zero to 0.8. Where do the gaps between dots grow widest?",
     lesson: "general-relativity",
     source: "NASA Science",
     url: "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/",
@@ -42,7 +42,7 @@ export const demos = [
     intro:
       "Join the ends of a paper strip to make a band. Give one end a half turn before joining and you get a Möbius strip. The twist connects the two long edges into one continuous boundary, and the surface has just one side.",
     tryIt:
-      "Count how many laps the dot needs to return to its starting point. Compare one half twist with two, then predict what three will do.",
+      "Follow the gold dot back to the white starting mark. Compare one half twist with two, then predict what three will do.",
     lesson: "trigonometry",
     source: "Wolfram MathWorld",
     url: "https://mathworld.wolfram.com/MoebiusStrip.html",
@@ -54,7 +54,7 @@ export const demos = [
     intro:
       "Imagine preparing many hydrogen atoms in the same 2p state and measuring each electron’s position once. Each dot represents one possible result. Dense regions mark more likely outcomes. A plane through the nucleus where the probability density vanishes separates the two lobes.",
     tryIt:
-      "Look for the gap between the lobes. Change the orbital orientation by 90°. How does the plane of zero density turn with it?",
+      "Gold rings mark the nodal plane. The colors distinguish opposite signs of the wavefunction. Change the orbital orientation by 90°. How does the plane of zero density turn with it?",
     lesson: "hydrogen-atom",
     source: "Chemistry LibreTexts",
     url: "https://chem.libretexts.org/Courses/Sonoma_State_University/SSU_Chem_335A/Material_for_Exam_1/Unit_1%3A_Structure_and_Bonding/1.02%3A_Atomic_Structure%3A_Orbitals",

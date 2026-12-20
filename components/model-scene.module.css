@@ -1,0 +1,135 @@
+.scene {
+  background: radial-gradient(ellipse at top right, #152e49, #0b1326 75%);
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 18px;
+  margin-bottom: 28px;
+  color: #dde9fd;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.scene header,
+.controls,
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.scene header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.scene b {
+  display: block;
+  font: 500 30px/1.3 var(--font-sans);
+  color: #ffd797;
+}
+.scene select {
+  background: #142846;
+  color: inherit;
+  border: 1px solid #6383a6;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 15px;
+  max-width: 100%;
+}
+.chart {
+  height: clamp(140px, 22cqw, 225px);
+  margin: 28px 14px 44px 72px;
+  position: relative;
+  color: #75e3ff;
+  border: 1px solid #435879;
+}
+.chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.chart span {
+  position: absolute;
+  color: #bfcde1;
+  font-size: 14px;
+}
+.high,
+.low {
+  right: calc(100% + 10px);
+}
+.high {
+  top: 0;
+  transform: translateY(-50%);
+}
+.low {
+  bottom: 0;
+  transform: translateY(50%);
+}
+.start,
+.end {
+  top: calc(100% + 5px);
+}
+.end {
+  right: 0;
+}
+.chart i,
+.chart em {
+  position: absolute;
+  top: 0;
+}
+.chart i {
+  height: 100%;
+  border-left: 1px dashed #ffd797a0;
+}
+.chart em {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffd797;
+  box-shadow: 0 0 14px #ffb94f;
+}
+.controls button {
+  border: 1px solid #6383a6;
+  padding: 10px;
+  border-radius: 50%;
+}
+.controls label {
+  flex: 1;
+  min-width: 0;
+}
+.controls input {
+  flex: 1;
+  width: 0;
+  accent-color: #75e3ff;
+}
+.controls span {
+  color: #ffd797;
+  text-align: right;
+  min-width: 10ch;
+}
+.scene small {
+  display: block;
+  color: #bfcde1;
+  margin-top: 12px;
+}
+@container (max-width:550px) {
+  .controls label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .controls input {
+    grid-column: 1/-1;
+    grid-row: 2;
+    width: 100%;
+  }
+  .controls span {
+    min-width: 0;
+  }
+  .chart {
+    margin-left: 60px;
+  }
+  .chart span {
+    font-size: 12px;
+  }
+}

@@ -461,7 +461,7 @@ export default function Academy() {
                   </div>
                 </header>
                 <div className="lesson-hero-scene">
-                  <LessonScene topic={topic} />
+                  <LessonScene key={topic.slug} topic={topic} />
                 </div>
                 <div className="lesson-layout">
                   <div className="lesson-prose">

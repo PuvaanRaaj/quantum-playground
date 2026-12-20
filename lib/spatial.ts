@@ -31,3 +31,8 @@ export function orbitalSample(): Point {
     s = sqrt(1 - y * y);
   return [(r * s * cos(a)) / 11, (r * y) / 11, (r * s * sin(a)) / 11];
 }
+
+// A normal mode of a fixed string. The angular frequency scales with n.
+export function standingWave(s: number, t: number, n: number): Point {
+  return [2 * s - 1, 0.51 * sin(PI * n * s) * cos(t * n * 1.8), 0];
+}
