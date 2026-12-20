@@ -21,6 +21,8 @@ import type { Topic } from "../content/types";
 import TopicVisual from "../components/topic-visual";
 import { EquationBlock, MathProse, MathSpan } from "../components/math-text";
 import LessonScene from "../components/animated-scenes";
+import { SpatialLab } from "../components/spatial-lab";
+import { demos } from "../content/spatial";
 const categories = [
   "All subjects",
   "Space & relativity",
@@ -29,6 +31,7 @@ const categories = [
   "Classical physics",
 ] as const;
 export default function Academy() {
+  const [demo, setDemo] = useState<(typeof demos)[number]>(demos[0]);
   const [slug, setSlug] = useState<string | null>(null),
     [search, setSearch] = useState(""),
     [category, setCategory] = useState<string>("All subjects"),
@@ -82,6 +85,12 @@ export default function Academy() {
       cancelled = true;
     };
   }, [slug, selected]);
+  const query = search.trim().toLowerCase();
+  const matchingModels = demos.filter(
+    (item) =>
+      query &&
+      [item.title, item.subject, item.intro].join(" ").toLowerCase().includes(query),
+  );
   const visible = topics.filter(
     (t) =>
       (category === "All subjects" || t.category === category) &&
@@ -746,7 +755,7 @@ export default function Academy() {
           ) : (
             <>
               <section className="library-intro">
-                <h1>Physics and mathematics</h1>
+                <h1>Physics, astronomy and mathematics</h1>
                 <p>
                   {topics.length} lessons with explanations, worked examples,
                   and interactive models.
@@ -757,6 +766,7 @@ export default function Academy() {
                     : ""}
                 </p>
               </section>
+              <SpatialLab demo={demo} select={setDemo} />
               {favoriteTopics.length > 0 && (
                 <section id="favorites" className="favorites-section">
                   <div className="catalog-heading">
@@ -798,12 +808,24 @@ export default function Academy() {
                     </button>
                   ))}
                 </div>
+                {matchingModels.map((item) => (
+                  <button
+                    className="model-result"
+                    key={item.id}
+                    onClick={() => {
+                      setDemo(item);
+                      document.getElementById("models")?.scrollIntoView();
+                    }}
+                  >
+                    Explore {item.title} in 3D
+                  </button>
+                ))}
                 <div className="topic-grid">
                   {visible.map((item) => (
                     <LessonCard key={item.slug} item={item} />
                   ))}
                 </div>
-                {!visible.length && (
+                {!visible.length && !matchingModels.length && (
                   <div className="empty-results">
                     <p>No lessons match that search.</p>
                     <button
